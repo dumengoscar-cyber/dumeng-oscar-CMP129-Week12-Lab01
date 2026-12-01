@@ -85,8 +85,8 @@ scene.addEventFilter(ActionEvent.ACTION, event -> {
 
     if (event.getTarget() instanceof Button){
         Button pressed = (Button) event.getTarget();
-        String value = pressed.getText;
-        display.appendText(Value);
+        String value = pressed.getText();
+        textFieldO.appendText(value);
     }
 });
    /*  private class calc implements EventHandler<ActionEvent>{
