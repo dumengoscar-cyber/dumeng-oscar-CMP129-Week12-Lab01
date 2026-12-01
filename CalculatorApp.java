@@ -8,6 +8,8 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.event.*;
+ 
 
 public class CalculatorApp extends Application {
     public static void main(String[] args) 
@@ -30,6 +32,8 @@ Button b7 = new Button("7");
 Button b8 = new Button("8");
 Button b9 = new Button("9");
 Button b0 = new Button("0");
+
+
 //other buttons for symbols
 Button bp = new Button("+");
 Button bs = new Button("-");
@@ -74,7 +78,23 @@ HBox bbox = new HBox(10,textFieldO, textFieldA);
 VBox root = new VBox(20, grid, bbox);
 
 Scene scene = new Scene(root, 400, 150);
+    
+// code that reads all the digits and puts them into one string 
 
+scene.addEventFilter(ActionEvent.ACTION, event -> {
+
+    if (event.getTarget() instanceof Button){
+        Button pressed = (Button) event.getTarget();
+        String value = pressed.getText;
+        display.appendText(Value);
+    }
+});
+   /*  private class calc implements EventHandler<ActionEvent>{
+public void handle(ActionEvent event){
+    String
+}
+    }
+*/
 primaryStage.setScene(scene);
 
 primaryStage.show();
