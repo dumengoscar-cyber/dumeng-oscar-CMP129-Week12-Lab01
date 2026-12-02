@@ -86,7 +86,26 @@ scene.addEventFilter(ActionEvent.ACTION, event -> {
     if (event.getTarget() instanceof Button){
         Button pressed = (Button) event.getTarget();
         String value = pressed.getText();
-        textFieldO.appendText(value);
+        
+        if (value.equals("clear")){
+textFieldO.clear();
+textFieldA.clear();
+        }
+        else if (value.equals("=")){
+            String equation = textFieldO.getText();
+            int operatorIndex = -1;
+            for (int i = 1; i < equation.length(); i++){
+                char c = equation.charAt(i);
+
+                if (c == '+' || c == '-' || c == '*' || c =='/'){
+                    operatorIndex = i;
+                    break;
+                }
+            }
+        }
+        else {
+            textFieldO.appendText(value);
+        }
     }
 });
    /*  private class calc implements EventHandler<ActionEvent>{
