@@ -1,9 +1,11 @@
-
+//name: oscar dumeng
+//date: 12/2/2026
+//week: 12
+//lab: 1
+//cmp129
 import javafx.application.Application;
-//import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-//import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
