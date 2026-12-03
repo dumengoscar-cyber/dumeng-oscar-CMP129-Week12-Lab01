@@ -1,3 +1,4 @@
+
 import javafx.application.Application;
 //import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -9,113 +10,162 @@ import javafx.stage.Stage;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.event.*;
- 
+
 
 public class CalculatorApp extends Application {
-    public static void main(String[] args) 
+
+    double firstNumber;
+    String operator;
+
+    public static void main(String[] args)
     {
-    launch(args);
+        launch(args);
     }
 
-    @Override 
+    @Override
     public void start(Stage primaryStage)
     {
-primaryStage.setTitle("calculator");
-//buttons
-Button b1 = new Button("1");
-Button b2 = new Button("2");
-Button b3 = new Button("3");
-Button b4 = new Button("4");
-Button b5 = new Button("5");
-Button b6 = new Button("6");
-Button b7 = new Button("7");
-Button b8 = new Button("8");
-Button b9 = new Button("9");
-Button b0 = new Button("0");
+        primaryStage.setTitle("calculator");
+
+        //buttons
+        Button b1 = new Button("1");
+        Button b2 = new Button("2");
+        Button b3 = new Button("3");
+        Button b4 = new Button("4");
+        Button b5 = new Button("5");
+        Button b6 = new Button("6");
+        Button b7 = new Button("7");
+        Button b8 = new Button("8");
+        Button b9 = new Button("9");
+        Button b0 = new Button("0");
 
 
-//other buttons for symbols
-Button bp = new Button("+");
-Button bs = new Button("-");
-Button bm = new Button("*");
-Button bd = new Button("/");
-Button be = new Button("=");
-Button bc = new Button("clear");
-//grid to space out buttons 
-//grid/scene
-GridPane grid = new GridPane();
-//Scene scene = new Scene(grid, 400, 300);
-grid.setHgap(10);
-grid.setVgap(10);
-//text fields 
-TextField textFieldO = new TextField();
-TextField textFieldA = new TextField();
+        //other buttons for symbols
+        Button bp = new Button("+");
+        Button bs = new Button("-");
+        Button bm = new Button("*");
+        Button bd = new Button("/");
+        Button be = new Button("=");
+        Button bc = new Button("clear");
 
-//button placements (x,y)
+        //grid to space out buttons
+        //grid/scene
+        GridPane grid = new GridPane();
+        //Scene scene = new Scene(grid, 400, 300);
+        grid.setHgap(10);
+        grid.setVgap(10);
 
-grid.add(b1, 0, 0);
-grid.add(b2, 1, 0);
-grid.add(b3, 2, 0);
-grid.add(b4, 3, 0);
-grid.add(b5, 4, 0);
-grid.add(b6, 5, 0);
-grid.add(b7, 6, 0);
-grid.add(b8, 7, 0);
-grid.add(b9, 8, 0);
-grid.add(b0, 9, 0);
-//symbol buttons, under 
-grid.add(bp, 0, 1);
-grid.add(bs, 1, 1);
-grid.add(bm, 2, 1);
-grid.add(bd, 3, 1);
-grid.add(be, 5, 1);
-grid.add(bc, 9, 1);
+        //text fields
+        TextField textFieldO = new TextField();
+        TextField textFieldA = new TextField();
+        textFieldA.setEditable(false);
 
-//output for equation, under is answer( buttons ^ equation > answer)
-//another grid for equation and answer(affected button space in same box)
-HBox bbox = new HBox(10,textFieldO, textFieldA);
+        //button placements (x,y)
 
-VBox root = new VBox(20, grid, bbox);
+        grid.add(b1, 0, 0);
+        grid.add(b2, 1, 0);
+        grid.add(b3, 2, 0);
+        grid.add(b4, 3, 0);
+        grid.add(b5, 4, 0);
+        grid.add(b6, 5, 0);
+        grid.add(b7, 6, 0);
+        grid.add(b8, 7, 0);
+        grid.add(b9, 8, 0);
+        grid.add(b0, 9, 0);
 
-Scene scene = new Scene(root, 400, 150);
-    
-// code that reads all the digits and puts them into one string 
+        //symbol buttons, under
+        grid.add(bp, 0, 1);
+        grid.add(bs, 1, 1);
+        grid.add(bm, 2, 1);
+        grid.add(bd, 3, 1);
+        grid.add(be, 5, 1);
+        grid.add(bc, 9, 1);
 
-scene.addEventFilter(ActionEvent.ACTION, event -> {
+        //output for equation, under is answer
+        //another grid for equation and answer
+        HBox bbox = new HBox(10,textFieldO, textFieldA);
 
-    if (event.getTarget() instanceof Button){
-        Button pressed = (Button) event.getTarget();
-        String value = pressed.getText();
-        
-        if (value.equals("clear")){
-textFieldO.clear();
-textFieldA.clear();
-        }
-        else if (value.equals("=")){
-            String equation = textFieldO.getText();
-            int operatorIndex = -1;
-            for (int i = 1; i < equation.length(); i++){
-                char c = equation.charAt(i);
+        VBox root = new VBox(20, grid, bbox);
 
-                if (c == '+' || c == '-' || c == '*' || c =='/'){
-                    operatorIndex = i;
-                    break;
+        Scene scene = new Scene(root, 400, 150);
+
+        // code that reads all the digits and puts them into one string
+
+        scene.addEventFilter(ActionEvent.ACTION, event -> {
+
+            if (event.getTarget() instanceof Button) {
+
+                Button pressed = (Button) event.getTarget();
+                String value = pressed.getText();
+
+                if (value.equals("clear")) {
+                    textFieldO.clear();
+                    textFieldA.clear();
+                    firstNumber = 0;
+                    operator = "";
+                }
+
+                else if (value.equals("=")) {
+
+                    String equation = textFieldO.getText();
+                    int operatorIndex = -1;
+
+                    for (int i = 1; i < equation.length(); i++) {
+                        char c = equation.charAt(i);
+
+                        if (c == '+' || c == '-' || c == '*' || c == '/') {
+                            operatorIndex = i;
+                            break;
+                        }
+                    }
+
+                    if (operatorIndex != -1) {
+
+                        firstNumber = Double.parseDouble(
+                            equation.substring(0, operatorIndex).trim()
+                        );
+
+                        operator = equation.substring(
+                            operatorIndex, operatorIndex + 1
+                        );
+
+                        double secondNumber = Double.parseDouble(
+                            equation.substring(operatorIndex + 1).trim()
+                        );
+
+                        double answer = 0;
+
+                        if (operator.equals("+")) {
+                            answer = firstNumber + secondNumber;
+                        }
+                        else if (operator.equals("-")) {
+                            answer = firstNumber - secondNumber;
+                        }
+                        else if (operator.equals("*")) {
+                            answer = firstNumber * secondNumber;
+                        }
+                        else if (operator.equals("/")) {
+
+                            if (secondNumber == 0) {
+                                textFieldA.setText("Cannot divide by zero");
+                                return;
+                            }
+
+                            answer = firstNumber / secondNumber;
+                        }
+
+                        textFieldA.setText(String.valueOf(answer));
+                    }
+                }
+
+                else {
+                    textFieldO.appendText(value);
                 }
             }
-        }
-        else {
-            textFieldO.appendText(value);
-        }
-    }
-});
-   /*  private class calc implements EventHandler<ActionEvent>{
-public void handle(ActionEvent event){
-    String
-}
-    }
-*/
-primaryStage.setScene(scene);
+        });
 
-primaryStage.show();
+        primaryStage.setScene(scene);
+
+        primaryStage.show();
     }
 }
